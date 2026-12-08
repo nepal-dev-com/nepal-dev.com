@@ -26,8 +26,8 @@ community**.
 
 Full framing, the stack and how to run it live in [`README.md`](README.md).
 
-The repository is a fresh Next.js scaffold. No feature, data model, authentication or `docs/`
-directory exists yet — each arrives through the gate in §2.
+The repository is a fresh Next.js scaffold. No feature, data model or authentication exists yet —
+each arrives through the gate in §2.
 
 ## 2. The ADR gate — non-negotiable
 
@@ -126,6 +126,8 @@ decided** — each is an ADR, not a default to reach for.
 - No dependency is added without an approved ADR (§2).
 - Never render data that does not exist. An unbuilt surface says it is not built; it never shows
   sample members, posts, vacancies or mentors as though they were real.
+  Sample content may appear only inside a preview that is labelled as one, on a surface that says
+  it is not built (ADR-0001).
 - Nothing personal is written to `public/`, and no personal data or secret enters git.
 - Run `bun run lint` and `bun run build` before declaring work complete.
 
@@ -166,8 +168,8 @@ ADRs and design documents live under `docs/`, in one directory per type. Design 
 deleted, never kept as a log of what changed. ADRs are the opposite: immutable once approved.
 
 **Templates.** One starting point per document type — ADR, PRD, app flow, architecture, DFD, ERD,
-state, sequence, API, RBAC, security — belongs in `docs/_templates/`. None exists yet: the first
-document of a type adds its template in the same change, and later ones are copied from it.
+state, sequence, API, RBAC, security — belongs in `docs/_templates/`. ADR and app flow exist; for any other type, the first
+document of that type adds its template in the same change, and later ones are copied from it.
 
 | File | Update when |
 |---|---|
@@ -183,9 +185,9 @@ AGENTS.md  README.md
 src/app/         Next.js routes (App Router) — layout.tsx, page.tsx, globals.css
 public/          static assets, served to anyone
 next.config.ts   eslint.config.mjs   tsconfig.json   package.json   bun.lock
-docs/            not created yet. When it is:
-                 adr/ (binding, immutable once approved) · _templates/ ·
-                 app-flow/ prd/ architecture/ dfd/ erd/ state/ sequence/ api/ rbac/ security/ (living)
+docs/            adr/ (binding, immutable once approved) · _templates/ · app-flow/ (living)
+                 not created yet, each arrives with its first document:
+                 prd/ architecture/ dfd/ erd/ state/ sequence/ api/ rbac/ security/ (living)
 ```
 
 ## 10. Quick checklist

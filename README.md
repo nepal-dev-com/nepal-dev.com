@@ -75,6 +75,7 @@ Open [http://localhost:3000](http://localhost:3000). No environment variables ar
 .
 ├── AGENTS.md            # working agreement for people and AI agents — read it first
 ├── README.md
+├── docs/                # ADRs, templates and design documents
 ├── src/                 # @/* → ./src/*
 │   └── app/             # Next.js routes (App Router): layout.tsx, page.tsx, globals.css
 ├── public/              # static assets
@@ -83,8 +84,8 @@ Open [http://localhost:3000](http://localhost:3000). No environment variables ar
 └── tsconfig.json
 ```
 
-`docs/` does not exist yet. It arrives with the first ADR: `docs/adr/` for decisions, and one
-directory per kind of design document beside it.
+`docs/` holds `adr/` for decisions, `_templates/` for document starting points, and one directory
+per kind of design document beside them — `app-flow/` so far.
 
 ---
 
